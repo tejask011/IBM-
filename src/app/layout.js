@@ -16,7 +16,7 @@ export const notoSansJP = Noto_Sans_JP({
 
 export const metadata = {
   title: "Bridge Talk",
-  description: "Learn Japanese with AI Sensei",
+  description: "3D interactive sign language translator with AI-powered recognition and emoji guidance",
 };
 
 export default function RootLayout({ children }) {

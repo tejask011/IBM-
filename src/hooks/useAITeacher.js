@@ -248,4 +248,18 @@ export const useAITeacher = create((set, get) => ({
       currentMessage: null,
     }));
   },
+  clearMessages: () => {
+    const current = get().currentMessage;
+    if (current && current.audioPlayer) {
+      try {
+        current.audioPlayer.pause();
+      } catch (e) {
+        console.error("Failed to pause audio on clear:", e);
+      }
+    }
+    set(() => ({
+      messages: [],
+      currentMessage: null,
+    }));
+  },
 }));

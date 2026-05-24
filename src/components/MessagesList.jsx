@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export const MessagesList = () => {
   const messages = useAITeacher((state) => state.messages);
   const playMessage = useAITeacher((state) => state.playMessage);
+  const stopMessage = useAITeacher((state) => state.stopMessage);
   const { currentMessage } = useAITeacher();
   const english = useAITeacher((state) => state.english);
   const furigana = useAITeacher((state) => state.furigana);

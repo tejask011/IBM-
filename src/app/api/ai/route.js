@@ -1,9 +1,14 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-const genAI = new GoogleGenerativeAI(process.env["GEMINI_API_KEY"]);
-const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
-
 export async function GET(req) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return Response.json({ error: 'Gemini API key not configured' }, { status: 500 });
+  }
+
+  const genAI = new GoogleGenerativeAI(apiKey);
+  const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+
   const question = req.nextUrl.searchParams.get("question") || "Hello, how are you?";
   
   const prompt = `You are a sign language instructor. Convert the following text into emoji representation of sign language.
